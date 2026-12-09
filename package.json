@@ -2,7 +2,7 @@
   "name": "futari-warikan",
   "private": true,
   "scripts": {
-    "test": "node tests/calc.test.js",
+    "test": "node tests/calc.test.js && node tests/career.test.js",
     "test:sync": "firebase emulators:exec --only firestore,auth --project demo-warikan \"node tests/sync.e2e.js\""
   },
   "devDependencies": {
