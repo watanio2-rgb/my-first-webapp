@@ -30,7 +30,7 @@ const wait = (p, sel, text) => p.waitForFunction(([s, t]) => document.querySelec
   // A: 先にローカル保存のデータを持っている状態から共有を開始（引き継ぎ確認）
   const A = await phone(b);
   await A.goto('http://localhost:5173/');
-  await A.evaluate(() => localStorage.setItem('warikan-v1', JSON.stringify({ people: [{ id: 'p1', name: 'りお', createdAt: 1 }], expenses: [{ id: 'e1', payerId: 'p1', desc: '以前の買い物', amount: 1000, createdAt: 2 }] })));
+  await A.evaluate(() => localStorage.setItem('warikan-v1', JSON.stringify({ people: [{ id: 'p1', name: 'テスト', createdAt: 1 }], expenses: [{ id: 'e1', payerId: 'p1', desc: '以前の買い物', amount: 1000, createdAt: 2 }] })));
   await A.reload();
   await wait(A, '#total', '1,000円');
   await wait(A, '#sync-status', '同期済み');
