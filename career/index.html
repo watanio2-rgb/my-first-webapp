@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b4c7e" />
+  <title>実績ログ & 学習トラッカー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="page-title">実績ログ</h1>
+    <p class="sub" id="page-sub">帰り道に30秒。今日やったことを残す</p>
+  </header>
+
+  <main>
+    <!-- ========== 実績ログ ========== -->
+    <section id="tab-log" class="tab">
+      <form id="log-form" class="card stack" autocomplete="off">
+        <div class="row between">
+          <h2 id="log-form-title">今日の実績</h2>
+          <input id="log-date" type="date" class="date-mini" aria-label="日付" required />
+        </div>
+        <div id="log-cats" class="cat-chips" role="radiogroup" aria-label="分類"></div>
+        <label>やったこと<span class="req">必須</span>
+          <textarea id="log-what" rows="2" maxlength="200" placeholder="例：問い合わせ対応のテンプレートを作ってチームに共有" required></textarea>
+        </label>
+        <label>効果（誰が・どう良くなった）
+          <input id="log-effect" type="text" maxlength="200" placeholder="例：新人でも同じ品質で回答できるようになった" />
+        </label>
+        <label>数字（件数・時間・金額・％など）
+          <input id="log-metric" type="text" maxlength="100" placeholder="例：1件あたり15分→5分、月20時間削減" />
+        </label>
+        <p id="log-error" class="error" hidden></p>
+        <div class="row">
+          <button type="button" id="log-cancel" class="btn ghost" hidden>やめる</button>
+          <button type="submit" id="log-submit" class="btn primary block">記録する</button>
+        </div>
+      </form>
+
+      <section class="card">
+        <div class="row between">
+          <h2>記録一覧</h2>
+          <span id="log-count" class="muted small"></span>
+        </div>
+        <input id="log-search" type="search" placeholder="キーワードで探す" aria-label="キーワードで探す" />
+        <ul id="log-list" class="items"></ul>
+        <button id="log-more" type="button" class="btn ghost block" hidden>もっと見る</button>
+      </section>
+    </section>
+
+    <!-- ========== 学習・資格 ========== -->
+    <section id="tab-study" class="tab" hidden>
+      <form id="study-form" class="card stack" autocomplete="off">
+        <h2>勉強時間を記録</h2>
+        <label>資格
+          <select id="study-cert" required></select>
+        </label>
+        <div class="row">
+          <label class="grow">日付
+            <input id="study-date" type="date" required />
+          </label>
+          <label class="grow">時間（分）
+            <input id="study-min" type="text" inputmode="numeric" placeholder="例：45" required />
+          </label>
+        </div>
+        <div class="quick" id="study-quick">
+          <button type="button" data-min="15">15分</button>
+          <button type="button" data-min="30">30分</button>
+          <button type="button" data-min="60">1時間</button>
+          <button type="button" data-min="90">1.5時間</button>
+          <button type="button" data-min="120">2時間</button>
+        </div>
+        <label>メモ（任意）
+          <input id="study-note" type="text" maxlength="100" placeholder="例：模擬試験1回目 68%" />
+        </label>
+        <p id="study-error" class="error" hidden></p>
+        <button type="submit" class="btn primary block">記録する</button>
+      </form>
+
+      <section class="card">
+        <h2>目標資格</h2>
+        <div id="allowance" class="allowance" hidden></div>
+        <ul id="cert-list" class="certs"></ul>
+        <details id="cert-add" class="add-box">
+          <summary>＋ 目標資格を追加</summary>
+          <form id="cert-form" class="stack" autocomplete="off">
+            <label>資格名<span class="req">必須</span>
+              <input id="cert-name" type="text" list="cert-suggest" maxlength="40" placeholder="例：AWS ソリューションアーキテクト – アソシエイト" required />
+            </label>
+            <datalist id="cert-suggest">
+              <option value="AWS クラウドプラクティショナー"></option>
+              <option value="AWS ソリューションアーキテクト – アソシエイト"></option>
+              <option value="AWS ソリューションアーキテクト – プロフェッショナル"></option>
+              <option value="AWS デベロッパー – アソシエイト"></option>
+              <option value="ITパスポート"></option>
+              <option value="基本情報技術者"></option>
+              <option value="応用情報技術者"></option>
+              <option value="情報処理安全確保支援士"></option>
+              <option value="データベーススペシャリスト"></option>
+              <option value="ネットワークスペシャリスト"></option>
+              <option value="プロジェクトマネージャ"></option>
+            </datalist>
+            <div class="row">
+              <label class="grow">試験日（任意）
+                <input id="cert-exam" type="date" />
+              </label>
+              <label class="grow">目標学習時間（任意）
+                <input id="cert-hours" type="text" inputmode="numeric" placeholder="例：100" />
+              </label>
+            </div>
+            <label>合格時の資格手当（月額・円・任意）
+              <input id="cert-allowance" type="text" inputmode="numeric" placeholder="例：5000" />
+            </label>
+            <p id="cert-error" class="error" hidden></p>
+            <button type="submit" class="btn primary block">追加する</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>学習履歴</h2>
+        <ul id="session-list" class="items"></ul>
+        <button id="session-more" type="button" class="btn ghost block" hidden>もっと見る</button>
+      </section>
+    </section>
+
+    <!-- ========== 面談準備 ========== -->
+    <section id="tab-draft" class="tab" hidden>
+      <section class="card stack">
+        <h2>期間を選ぶ</h2>
+        <div class="quick" id="period-presets">
+          <button type="button" data-preset="half">今期（半期）</button>
+          <button type="button" data-preset="prevhalf">前期（半期）</button>
+          <button type="button" data-preset="fy">今年度</button>
+          <button type="button" data-preset="3m">直近3か月</button>
+          <button type="button" data-preset="6m">直近6か月</button>
+          <button type="button" data-preset="year">今年</button>
+        </div>
+        <div class="row">
+          <label class="grow">開始
+            <input id="draft-from" type="date" />
+          </label>
+          <label class="grow">終了
+            <input id="draft-to" type="date" />
+          </label>
+        </div>
+        <label class="check"><input id="draft-study" type="checkbox" checked /> 学習時間・資格も入れる</label>
+      </section>
+
+      <section class="card">
+        <div class="stats">
+          <div class="stat"><span class="stat-label">実績</span><span id="d-count" class="stat-value">0件</span></div>
+          <div class="stat"><span class="stat-label">数字あり</span><span id="d-metric" class="stat-value">0件</span></div>
+        </div>
+        <div id="d-nometric" class="note" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>自己評価シートの下書き</h2>
+        </div>
+        <p class="help small">記録した内容をそのまま並べています。必要に応じて書き直してから貼り付けてください（ここでの編集は保存されません）。</p>
+        <textarea id="draft-text" rows="16" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="draft-regen" type="button" class="btn ghost">作り直す</button>
+          <button id="draft-copy" type="button" class="btn primary block">コピー</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>データの保存</h2>
+        <p class="help">記録はこのスマホ（ブラウザ）の中だけに保存されます。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
+        <div class="row">
+          <button id="export" type="button" class="btn ghost grow">書き出す</button>
+          <label class="btn ghost grow file-btn">読み込む<input id="import" type="file" accept="application/json,.json" hidden /></label>
+        </div>
+        <p id="data-msg" class="help small" hidden></p>
+      </section>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button type="button" role="tab" data-tab="log" aria-selected="true"><span class="ti">✎</span>実績ログ</button>
+    <button type="button" role="tab" data-tab="study" aria-selected="false"><span class="ti">⏱</span>学習・資格</button>
+    <button type="button" role="tab" data-tab="draft" aria-selected="false"><span class="ti">📋</span>面談準備</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
